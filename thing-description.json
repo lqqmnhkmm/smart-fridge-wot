@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "id": "urn:dev:ops:smart-fridge-001",
+  "title": "Smart Refrigerator",
+  "description": "An ESP32-based refrigerator monitoring system.",
+  "securityDefinitions": {
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": [
+    "nosec_sc"
+  ],
+  "properties": {
+    "temperature": {
+      "type": "number",
+      "description": "Current refrigerator temperature in Celsius"
+    },
+    "humidity": {
+      "type": "number",
+      "description": "Current humidity percentage"
+    },
+    "doorOpen": {
+      "type": "boolean",
+      "description": "Indicates whether the refrigerator door is open"
+    },
+    "motionDetected": {
+      "type": "boolean",
+      "description": "Indicates whether motion is detected"
+    }
+  }
+}
