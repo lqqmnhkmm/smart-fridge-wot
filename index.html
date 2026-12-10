@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Refrigerator Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 25px;
+      color: #1e293b;
+    }
+
+    h1 { text-align: center; }
+
+    .dashboard {
+      max-width: 750px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 3px 12px #0001;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    #connection {
+      text-align: center;
+      margin: 20px;
+      color: #b45309;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Smart Refrigerator</h1>
+  <p id="connection">Waiting for sensor data...</p>
+
+  <div class="dashboard">
+    <div class="card">
+      Temperature
+      <div class="value" id="temperature">-- °C</div>
+    </div>
+
+    <div class="card">
+      Average Temperature
+      <div class="value" id="average">-- °C</div>
+    </div>
+
+    <div class="card">
+      Humidity
+      <div class="value" id="humidity">-- %</div>
+    </div>
+
+    <div class="card">
+      Door Status
+      <div class="value" id="door">--</div>
+    </div>
+
+    <div class="card">
+      Motion
+      <div class="value" id="motion">--</div>
+    </div>
+  </div>
+
+  <script>
+    // MQTT connection will be added in the next step.
+  </script>
+</body>
+</html>
