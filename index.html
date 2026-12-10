@@ -75,8 +75,68 @@
     </div>
   </div>
 
-  <script>
-    // MQTT connection will be added in the next step.
-  </script>
+
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+<script>
+  const connection = document.getElementById("connection");
+
+  const broker = "wss://w41734c3.ala.asia-southeast1.emqxsl.com:8084/mqtt";
+
+  const client = mqtt.connect(broker, {
+    clientId: "fridge-dashboard-web-01",
+    username: "fridge_dashboard",
+    password: "123456789",
+    clean: true,
+    reconnectPeriod: 3000,
+    connectTimeout: 10000
+  });
+
+  client.on("connect", function () {
+    connection.textContent = "Connected to Smart Refrigerator!";
+    connection.style.color = "green";
+
+    client.subscribe("smartfridge/data", function (err) {
+      if (err) {
+        connection.textContent = "Subscription failed!";
+      }
+    });
+  });
+
+  client.on("message", function (topic, message) {
+    try {
+      const data = JSON.parse(message.toString());
+
+      document.getElementById("temperature").textContent =
+        data.temperature + " °C";
+
+      document.getElementById("average").textContent =
+        data.averageTemperature + " °C";
+
+      document.getElementById("humidity").textContent =
+        data.humidity + " %";
+
+      document.getElementById("door").textContent =
+        data.doorOpen ? "OPEN" : "CLOSED";
+
+      document.getElementById("motion").textContent =
+        data.motionDetected ? "DETECTED" : "NO MOTION";
+
+    } catch (error) {
+      console.error("Invalid sensor data:", error);
+    }
+  });
+
+  client.on("error", function (error) {
+    connection.textContent = "Connection error!";
+    connection.style.color = "red";
+    console.error(error);
+  });
+
+  client.on("reconnect", function () {
+    connection.textContent = "Reconnecting...";
+  });
+</script>
+
 </body>
 </html>
