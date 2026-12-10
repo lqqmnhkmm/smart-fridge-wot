@@ -96,11 +96,15 @@
     connection.textContent = "Connected to Smart Refrigerator!";
     connection.style.color = "green";
 
-    client.subscribe("smartfridge/data", function (err) {
-      if (err) {
-        connection.textContent = "Subscription failed!";
-      }
-    });
+  client.subscribe("smartfridge/data", function (err) {
+  if (err) {
+    connection.textContent = "Subscription failed!";
+    console.error(err);
+  } else {
+    connection.textContent = "Subscribed! Waiting for data...";
+    console.log("Subscribed to smartfridge/data");
+  }
+});
   });
 
   client.on("message", function (topic, message) {
